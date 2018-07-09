@@ -1,1 +1,1 @@
-/ [home](https://github.com/Sunhick/dotfiles/wiki) /  copyright (c) 2017-2018 sunil. 
+/ [home](https://github.com/Sunhick/dotfiles/wiki) /  Copyright (c) 2017-2018 sunil. 

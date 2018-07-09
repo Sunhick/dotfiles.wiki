@@ -1,0 +1,16 @@
+Welcome to the dotfiles wiki!
+
+### Installation
+use GNU stow to install the configuration files.
+```sh
+$ brew install stow
+$ git clone git@github.com:Sunhick/dotfiles.git ~/dotfiles
+$ cd ~/dotfiles
+$ stow emacs zsh tmux
+```
+
+To remove/ uninstall
+```sh
+$ cd cd ~/dotfiles
+$ stow -D emacs zsh tmux
+```

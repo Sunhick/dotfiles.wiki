@@ -1,6 +1,7 @@
 Welcome to the dotfiles wiki!
 
 ### Installation
+Download and install the latest stable version of [emacs](https://emacsformacosx.com/)
 use GNU stow to install the configuration files.
 ```sh
 $ brew install stow

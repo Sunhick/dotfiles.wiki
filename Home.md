@@ -1,5 +1,12 @@
 Welcome to the dotfiles wiki!
 
+### Pre-requisities
+* [fzf fuzzy finder](https://github.com/junegunn/fzf)
+* [oh-my-zsh](https://github.com/robbyrussell/oh-my-zsh)
+  * Plugins: auto-suggesstions, git
+* Emacs for macosx
+* [Tmux](https://github.com/tmux/tmux)
+
 ### Installation
 Download and install the latest stable version of [emacs](https://emacsformacosx.com/).
 

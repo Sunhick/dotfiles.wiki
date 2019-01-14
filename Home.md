@@ -30,6 +30,4 @@ $ cd ~/.dotfiles/dotfiles
 $ stow -D emacs zsh tmux -t ~/
 ```
 
-See [Wiki](https://github.com/Sunhick/dotfiles/wiki) for installation & other information.
-
 checkout the [screenshots](https://github.com/Sunhick/dotfiles/wiki/screenshots)

@@ -1,0 +1,5 @@
+# I3 Tiling manager (Linux only)
+* [Installation in Ubuntu](https://www.maketecheasier.com/install-use-i3-window-manager-ubuntu/)
+* [i3 Cheat sheet](https://i3wm.org/docs/refcard.html)
+* [Mod1 vs Mod4](https://www.reddit.com/r/i3wm/comments/5le5nn/mod1_vs_mod4_alt_vs_super/)
+* [i3 screencast video](https://youtu.be/Wx0eNaGzAZU)

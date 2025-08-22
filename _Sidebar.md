@@ -1,6 +1,14 @@
-* [Home](https://github.com/Sunhick/dotfiles/wiki)
-* [Emacs](https://github.com/Sunhick/dotfiles/wiki/Emacs)
-* [GNU Stow](https://www.gnu.org/software/stow/manual/stow.html)
-* [screenshots](https://github.com/Sunhick/dotfiles/wiki/screenshots)
-* [i3](https://github.com/Sunhick/dotfiles/wiki/i3-Tiles)
-* [Tips](https://github.com/Sunhick/dotfiles/wiki/Tips-&-Tricks)
+## Navigation
+* [Home](Home)
+* [Screenshots](Screenshots)
+* [Tips & Tricks](Tips-&-Tricks)
+
+## Documentation
+* [All Packages](Packages)
+* [Emacs](Emacs)
+* [Tmux](Tmux)
+* [i3 Window Manager](i3-Tiles)
+
+## Resources
+* [GNU Stow Manual](https://www.gnu.org/software/stow/manual/stow.html)
+* [XDG Base Directory Spec](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html)

@@ -1,1 +1,1 @@
-/ [home](https://github.com/Sunhick/dotfiles/wiki) /  Copyright (c) 2017-2019 Sunil. 
+/ [Home](Home) / [Packages](Home#available-packages) / [Installation](Home#installation) / Copyright (c) 2017-2025 Sunil.

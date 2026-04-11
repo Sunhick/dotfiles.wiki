@@ -12,3 +12,4 @@
 ## Resources
 * [GNU Stow Manual](https://www.gnu.org/software/stow/manual/stow.html)
 * [XDG Base Directory Spec](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html)
+* [Gruvbox Theme](https://github.com/morhetz/gruvbox)

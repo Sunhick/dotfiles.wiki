@@ -5,9 +5,33 @@ Personal dotfiles managed with GNU Stow, following the XDG Base Directory Specif
 ## Quick Start
 
 ```bash
-git clone https://github.com/Sunhick/dotfiles.git ~/.dotfiles
+git clone https://github.com/sunhick/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 make install
+```
+
+### Enhanced Experience (Optional Dependencies)
+
+**macOS (Homebrew):**
+```bash
+# Core enhancements
+brew install coreutils fzf git
+
+# Modern CLI tools
+brew install bat eza fd ripgrep
+
+# Terminal & Editor
+brew install --cask iterm2
+brew install emacs
+```
+
+**Linux (Ubuntu/Debian):**
+```bash
+# Core tools
+sudo apt install git fzf coreutils
+
+# Modern CLI tools
+sudo apt install bat fd-find ripgrep
 ```
 
 ## XDG Base Directory Specification
@@ -28,7 +52,7 @@ This dotfiles setup follows the XDG Base Directory Specification:
 ## Available Packages
 
 ### Shell
-- **bash** - Bash shell configuration
+- **bash** - Bash shell with gruvbox colors, smart tool detection, cross-platform support
 - **zsh** - Zsh shell with modern features
 
 ### Editors
@@ -41,12 +65,17 @@ This dotfiles setup follows the XDG Base Directory Specification:
 
 ### Desktop Environment
 - **i3** - i3 window manager configuration (Linux)
-- **terminal** - Terminal emulator settings
+- **terminal** - Terminal emulator settings with gruvbox themes
 
 ### System Tools
-- **tmux** - Terminal multiplexer with custom key bindings
-- **htop** - System monitor configuration
+- **tmux** - Terminal multiplexer with custom key bindings and gruvbox theme
+- **fzf** - Fuzzy finder configuration
+- **ripgrep** - Fast grep alternative configuration
+- **inputrc** - Readline configuration
+- **curlrc** - Curl default settings
+- **editorconfig** - EditorConfig settings
 - **gnupg** - GPG configuration
+- **htop** - System monitor configuration
 
 ## Installation
 
@@ -55,37 +84,80 @@ This dotfiles setup follows the XDG Base Directory Specification:
 make install
 ```
 
-### Install by Category
+### Safe Install (backup first)
+```bash
+make safe-install
+```
+
+### Adopt Existing Files
+```bash
+make adopt
+```
+
+### Preview Changes (dry run)
+```bash
+make plan
+```
+
+### Install by Group
 ```bash
 make shell       # bash, zsh
 make editors     # emacs, nano, vscode
 make development # git
 make desktop     # i3, terminal
-make tools       # tmux, htop, gnupg
+make tools       # tmux, fzf, ripgrep, inputrc, curlrc, editorconfig, gnupg, htop
 ```
 
 ### Install Individual Packages
 ```bash
-make emacs
-make zsh
 make tmux
-# ... any package name
+make git
+make bash
 ```
 
 ## Management Commands
 
-| Command              | Description                               |
-| -------------------- | ----------------------------------------- |
-| `make install`       | Install all packages                      |
-| `make force-install` | Install all packages (overwrite existing) |
-| `make uninstall`     | Remove all packages                       |
-| `make restow`        | Restow all packages (uninstall + install) |
-| `make clean`         | Remove broken symlinks                    |
+| Command            | Description                               |
+| ------------------ | ----------------------------------------- |
+| `make install`     | Install all packages                      |
+| `make safe-install`| Backup existing configs then install      |
+| `make adopt`       | Install all, adopting existing files      |
+| `make sync`        | Re-link all packages                      |
+| `make plan`        | Preview what would be installed (dry run) |
+| `make ls`          | List available packages by group          |
+| `make doctor`      | Health check (tools, symlinks, configs)   |
+| `make prune`       | Remove broken symlinks                    |
+| `make backup`      | Backup existing configuration files       |
+| `make restore`     | Restore from latest backup                |
+| `make list-backups`| List available backups                    |
+| `make prune-backups`| Remove old backups (keep last 5)         |
+| `make rm-<pkg>`    | Remove a specific package                 |
+
+## Color Theming
+
+The dotfiles use a **Gruvbox Dark Hard** color scheme throughout:
+
+- **GNU dir_colors** - Full gruvbox theme when coreutils installed
+- **BSD LSCOLORS** - Gruvbox-inspired fallback for macOS
+- **Smart detection** - Automatically chooses best color system
+
+Install GNU coreutils for the best color experience:
+```bash
+# macOS
+brew install coreutils
+```
 
 ## Requirements
 
+### Essential
 - [GNU Stow](https://www.gnu.org/software/stow/) - Package management
 - Git - Version control
+
+### Optional (Enhanced Experience)
+- **GNU coreutils** - Better ls colors (gls, gdircolors)
+- **fzf** - Fuzzy finder for command history
+- **Modern CLI tools** - bat, eza, fd, ripgrep
+- **iTerm2** (macOS) - Enhanced terminal with better color support
 
 ### macOS Installation
 ```bash
@@ -105,14 +177,35 @@ sudo pacman -S stow
 
 ```
 dotfiles/
-├── packages/
-│   ├── shell/          # bash, zsh
-│   ├── editors/        # emacs, nano, vscode
-│   ├── tools/          # tmux, htop, gnupg
-│   ├── desktop/        # i3, terminal
-│   └── development/    # git
+├── bash/               # bash shell (.config/bash/)
+├── zsh/                # zsh shell (.config/zsh/)
+├── git/                # git (.config/git/)
+├── emacs/              # emacs (.config/emacs/)
+├── nano/               # nano (.config/nano/)
+├── vscode/             # vscode (.config/Code/)
+├── tmux/               # tmux (.config/tmux/)
+├── fzf/                # fzf (.config/fzf/)
+├── ripgrep/            # ripgrep (.config/ripgrep/)
+├── ...                 # and more
+├── make/               # shared Makefile helpers (log.mk)
 ├── management/stow/    # stow configuration
-└── Makefile           # installation commands
+└── Makefile            # one Makefile for everything
 ```
+
+## Adding a New Package
+
+1. Create a directory at the repo root:
+   ```bash
+   mkdir -p mynewpackage/.config/mynewpackage
+   ```
+
+2. Add your config files following XDG structure.
+
+3. Add it to `ALL_PKGS` and the appropriate group variable in the Makefile.
+
+4. Install:
+   ```bash
+   make mynewpackage
+   ```
 
 Check out the [screenshots](Screenshots) and explore individual package documentation for detailed configuration information.

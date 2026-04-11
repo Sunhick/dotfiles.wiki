@@ -4,23 +4,50 @@
 
 ### Quick Package Installation
 ```bash
-# Install specific packages
-make emacs zsh tmux
-
-# Install by category
+# Install specific groups
 make shell editors tools
+
+# Preview before installing
+make plan
+
+# Safe install with backup
+make safe-install
+
+# Adopt existing config files into stow
+make adopt
 ```
+
+### Health Check
+```bash
+make doctor
+```
+Checks required tools (git, stow, bash), optional tools (emacs, fzf, bat, eza, fd, rg, tmux, etc.), XDG directories, broken symlinks, config validation, and GPG setup.
 
 ### Troubleshooting Stow Conflicts
 ```bash
-# Check what would be installed (dry run)
-stow -n -v emacs
+# Preview what would happen
+make plan
 
-# Force installation (overwrite existing files)
-make force-install
+# Adopt existing files then restow
+make adopt
 
-# Clean up broken symlinks
-make clean
+# Remove broken symlinks
+make prune
+```
+
+### Backup & Restore
+```bash
+# Create a timestamped backup before making changes
+make backup
+
+# Restore from latest backup
+make restore
+
+# List all available backups
+make list-backups
+
+# Clean old backups (keeps last 5)
+make prune-backups
 ```
 
 ### Local Customizations
@@ -35,6 +62,25 @@ touch ~/.config/bash/bashrc.local
 # For git
 touch ~/.config/git/config.local
 ```
+
+## Shell Tips
+
+### Bash Features
+- Gruvbox color theme applied automatically via `dir_colors`
+- Smart tool detection: aliases adapt to installed tools (e.g., uses `eza` over `ls` if available)
+- Cross-platform: macOS-specific config in `darwin`, auto-detects `gls` vs BSD `ls`
+- Git branch display in prompt
+- Enhanced history with timestamps
+- Modular config: `aliases`, `colors`, `exports`, `history`, `prompt`, `shopt`
+
+### Modern CLI Tool Integration
+When these tools are installed, bash aliases automatically prefer them:
+- **bat** over `cat` - syntax highlighting
+- **eza** over `ls` - better file listing with git status
+- **fd** over `find` - simpler syntax
+- **ripgrep** over `grep` - faster recursive search
+- **fzf** - fuzzy history search with `Ctrl+R`
+- **zoxide** - smarter `cd` that learns your habits
 
 ## Emacs Tips
 
@@ -52,18 +98,6 @@ touch ~/.config/git/config.local
 ### Resources
 - [Emacs Tips Collection](http://www.star.bris.ac.uk/bjm/emacs-tips.html)
 - [Emacs Manual](https://www.gnu.org/software/emacs/manual/html_node/emacs/)
-
-## Shell Configuration
-
-### Zsh Enhancements
-- Tab completion is configured for common commands
-- History search with arrow keys
-- Git integration shows branch status in prompt
-
-### Bash Features
-- Enhanced history with timestamps
-- Improved tab completion
-- Colored output for ls and grep
 
 ## Tmux Workflow
 
@@ -86,33 +120,38 @@ tmux attach -t work
 tmux list-sessions
 ```
 
-## XDG Compliance Benefits
+## Color Theming
 
-### Clean Home Directory
-- No more dot-file clutter in `~/`
-- Organized configuration in `~/.config/`
-- Separate data and cache directories
+### Gruvbox Dark Hard
+The dotfiles use a consistent Gruvbox Dark Hard color scheme:
 
-### Backup Strategy
+1. **GNU coreutils** (best) - Full gruvbox `dir_colors` theme via `gls`
+2. **BSD ls** (fallback) - Gruvbox-inspired `LSCOLORS` on macOS
+3. **eza** - Modern ls with built-in color support
+
 ```bash
-# Backup all configurations
-tar -czf dotfiles-backup.tar.gz ~/.config/
+# Install coreutils for best colors on macOS
+brew install coreutils
 
-# Backup specific application
-tar -czf emacs-backup.tar.gz ~/.config/emacs/
+# Test
+gls -la --color=auto
 ```
 
-## Development Workflow
+## Adding a New Package
 
-### Git Integration
-- Pre-configured aliases for common operations
-- Enhanced diff and merge tools
-- Proper user configuration templates
+1. Create directory at the repo root:
+   ```bash
+   mkdir -p mynewpackage/.config/mynewpackage
+   ```
 
-### Editor Integration
-- Consistent configuration across nano, emacs, and vscode
-- Shared themes and color schemes where possible
-- Language-specific settings
+2. Add your config files following XDG structure.
+
+3. Add it to `ALL_PKGS` and the appropriate group variable in the Makefile.
+
+4. Install:
+   ```bash
+   make mynewpackage
+   ```
 
 ## Maintenance
 
@@ -121,15 +160,25 @@ tar -czf emacs-backup.tar.gz ~/.config/emacs/
 # Update dotfiles repository
 git pull origin main
 
-# Reinstall packages after updates
-make restow
+# Re-link all packages
+make sync
+```
+
+### Removing Packages
+```bash
+# Remove a specific package
+make rm-tmux
+make rm-bash
 ```
 
 ### Health Checks
 ```bash
-# Verify stow installation
-make check-stow
+# Full health check
+make doctor
+
+# List all available packages
+make ls
 
 # Check for broken symlinks
-find ~ -type l -exec test ! -e {} \; -print
+make prune
 ```

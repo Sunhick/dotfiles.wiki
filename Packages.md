@@ -2,16 +2,19 @@
 
 Complete overview of all available dotfiles packages and their configurations.
 
+All packages live at the repo root as flat directories. Each package is stowed directly with `--no-folding --target=$HOME`, creating file-level symlinks (not directory-level).
+
 ## Shell Packages
 
 ### Bash
-- **Location**: `packages/shell/bash`
+- **Location**: `bash/`
 - **Config**: `~/.config/bash/`
-- **Features**: Enhanced history, improved completion, colored output
+- **Features**: Gruvbox colors, smart tool detection, cross-platform support (macOS + Linux), enhanced history, git integration in prompt
+- **Key files**: `dir_colors` (gruvbox theme), `darwin` (macOS-specific), `aliases` (adaptive aliases), `colors`, `exports`, `history`, `prompt`, `shopt`
 - **Installation**: `make bash`
 
 ### Zsh
-- **Location**: `packages/shell/zsh`
+- **Location**: `zsh/`
 - **Config**: `~/.config/zsh/`
 - **Features**: Modern shell with enhanced completion, git integration, custom prompt
 - **Installation**: `make zsh`
@@ -19,36 +22,36 @@ Complete overview of all available dotfiles packages and their configurations.
 ## Editor Packages
 
 ### Emacs
-- **Location**: `packages/editors/emacs`
+- **Location**: `emacs/`
 - **Config**: `~/.config/emacs/`
 - **Features**: XDG-compliant, MELPA packages, modular configuration
 - **Installation**: `make emacs`
 - **Documentation**: [Emacs](Emacs)
 
 ### Nano
-- **Location**: `packages/editors/nano`
+- **Location**: `nano/`
 - **Config**: `~/.config/nano/`
 - **Features**: Enhanced syntax highlighting, improved key bindings
 - **Installation**: `make nano`
 
 ### Visual Studio Code
-- **Location**: `packages/editors/vscode`
-- **Config**: `~/.config/Code/`
+- **Location**: `vscode/`
+- **Config**: `~/.config/Code/User/`
 - **Features**: Settings sync, extension management, custom themes
 - **Installation**: `make vscode`
 
 ## Development Packages
 
 ### Git
-- **Location**: `packages/development/git`
+- **Location**: `git/`
 - **Config**: `~/.config/git/`
-- **Features**: Aliases, enhanced diff tools, proper user configuration
+- **Features**: Aliases, enhanced diff tools, proper user configuration, macOS-specific gitconfig, global gitignore
 - **Installation**: `make git`
 
 ## Desktop Packages
 
 ### i3 Window Manager
-- **Location**: `packages/desktop/i3`
+- **Location**: `i3/`
 - **Config**: `~/.config/i3/`
 - **Features**: Tiling window management, custom key bindings
 - **Installation**: `make i3`
@@ -56,87 +59,98 @@ Complete overview of all available dotfiles packages and their configurations.
 - **Platform**: Linux only
 
 ### Terminal
-- **Location**: `packages/desktop/terminal`
-- **Config**: Various terminal-specific locations
-- **Features**: Terminal emulator configurations
+- **Location**: `terminal/`
+- **Config**: `~/.config/terminal/`
+- **Features**: Terminal emulator configurations with gruvbox themes
 - **Installation**: `make terminal`
 
 ## Tool Packages
 
 ### Tmux
-- **Location**: `packages/tools/tmux`
+- **Location**: `tmux/`
 - **Config**: `~/.config/tmux/`
-- **Features**: Custom prefix key, mouse support, enhanced colors
+- **Features**: Backtick prefix key, emacs-style bindings, mouse support, gruvbox colors, 50,000 line history
 - **Installation**: `make tmux`
 - **Documentation**: [Tmux](Tmux)
 
+### FZF
+- **Location**: `fzf/`
+- **Config**: `~/.config/fzf/`
+- **Features**: Fuzzy finder for files, command history, and more
+- **Installation**: `make fzf`
+
+### Ripgrep
+- **Location**: `ripgrep/`
+- **Config**: `~/.config/ripgrep/`
+- **Features**: Fast recursive grep with smart defaults
+- **Installation**: `make ripgrep`
+
+### Inputrc (Readline)
+- **Location**: `inputrc/`
+- **Config**: `~/.config/readline/`
+- **Features**: Readline configuration for enhanced line editing
+- **Installation**: `make inputrc`
+
+### Curlrc
+- **Location**: `curlrc/`
+- **Config**: `~/.config/curl/`
+- **Features**: Default curl settings
+- **Installation**: `make curlrc`
+
+### EditorConfig
+- **Location**: `editorconfig/`
+- **Features**: Consistent coding styles across editors
+- **Installation**: `make editorconfig`
+
 ### Htop
-- **Location**: `packages/tools/htop`
+- **Location**: `htop/`
 - **Config**: `~/.config/htop/`
 - **Features**: System monitor with custom display settings
 - **Installation**: `make htop`
 
 ### GnuPG
-- **Location**: `packages/tools/gnupg`
+- **Location**: `gnupg/`
 - **Config**: `~/.gnupg/`
 - **Features**: GPG configuration for encryption and signing
 - **Installation**: `make gnupg`
 
-## Package Categories
+## Package Groups
 
-### Install by Category
 ```bash
-# Shell configurations
-make shell          # bash, zsh
-
-# Editor configurations
-make editors         # emacs, nano, vscode
-
-# Development tools
-make development     # git
-
-# Desktop environment
-make desktop         # i3, terminal
-
-# System tools
-make tools           # tmux, htop, gnupg
+make shell       # bash, zsh
+make editors     # emacs, nano, vscode
+make development # git
+make desktop     # i3, terminal
+make tools       # tmux, fzf, ripgrep, inputrc, curlrc, editorconfig, gnupg, htop
 ```
 
 ## XDG Compliance
 
-All packages follow the XDG Base Directory Specification:
+All packages follow the XDG Base Directory Specification where possible:
 
-| Directory         | Purpose             | Examples                  |
-| ----------------- | ------------------- | ------------------------- |
-| `~/.config/`      | Configuration files | `emacs/`, `git/`, `tmux/` |
-| `~/.local/share/` | Data files          | `emacs/packages/`         |
-| `~/.cache/`       | Cache files         | `emacs/auto-saves/`       |
-| `~/.local/state/` | State files         | `bash/history`            |
+| Directory         | Purpose             | Examples                           |
+| ----------------- | ------------------- | ---------------------------------- |
+| `~/.config/`      | Configuration files | `emacs/`, `git/`, `tmux/`, `bash/` |
+| `~/.local/share/` | Data files          | `emacs/packages/`                  |
+| `~/.cache/`       | Cache files         | `emacs/auto-saves/`               |
+| `~/.local/state/` | State files         | `bash/history`                     |
 
-## Dependencies
+## Stow Behavior
 
-### Required
-- **GNU Stow** - Package management and symlink creation
-- **Git** - Version control for dotfiles repository
-
-### Optional (per package)
-- **Emacs 27.1+** - For emacs package
-- **Tmux** - For tmux package
-- **i3** - For i3 package (Linux only)
-- **Various shells** - bash, zsh as needed
+Packages are stowed with `--no-folding`, which creates individual file symlinks rather than directory-level symlinks. This means your `~/.config/bash/` directory will contain symlinks to individual files, not be a symlink itself. This is safer when multiple packages or manual files share a parent directory.
 
 ## Installation Methods
 
 ### Individual Packages
 ```bash
-make emacs
-make zsh
 make tmux
+make git
+make bash
 ```
 
-### Multiple Packages
+### By Group
 ```bash
-make emacs zsh tmux git
+make shell editors tools
 ```
 
 ### All Packages
@@ -144,9 +158,15 @@ make emacs zsh tmux git
 make install
 ```
 
-### Force Installation (overwrite existing)
+### Adopt Existing Files
 ```bash
-make force-install
+make adopt
+```
+This adopts existing files into stow management, then restows. Useful for first-time setup when you already have config files in place.
+
+### Dry Run (preview)
+```bash
+make plan
 ```
 
 ## Customization
@@ -166,25 +186,35 @@ Each package supports local customization files that won't be tracked by git:
 ~/.config/emacs/user/user-setup.el
 ```
 
-### Package-Specific Settings
-Refer to individual package documentation for detailed customization options.
-
 ## Maintenance
 
-### Update All Packages
+### Health Check
+```bash
+make doctor
+```
+Checks required/optional tools, XDG directories, broken symlinks, config validation, shell environment, and GPG setup.
+
+### Sync After Updates
 ```bash
 git pull origin main
-make restow
+make sync
+```
+
+### Backup & Restore
+```bash
+make backup          # Create timestamped backup
+make restore         # Restore from latest backup
+make list-backups    # List available backups
+make prune-backups   # Remove old backups (keep last 5)
 ```
 
 ### Remove Packages
 ```bash
-make uninstall
-# or individual packages
-make uninstall-emacs
+make rm-tmux         # Remove specific package
+make rm-bash
 ```
 
-### Clean Broken Links
+### Clean Broken Symlinks
 ```bash
-make clean
+make prune
 ```

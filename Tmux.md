@@ -1,13 +1,16 @@
 # Tmux Configuration
 
-XDG-compliant tmux configuration with custom key bindings and enhanced productivity features.
+XDG-compliant tmux configuration with custom key bindings and gruvbox-inspired theme.
 
 ## Installation
 
 ```bash
 make tmux
-# or directly with stow
-cd packages/tools && stow tmux -t ~
+```
+
+Or directly with stow:
+```bash
+cd tmux && stow --no-folding --target=$HOME .
 ```
 
 ## Configuration Location
@@ -20,7 +23,7 @@ cd packages/tools && stow tmux -t ~
 - **Emacs-style key bindings** for familiar navigation
 - **Mouse support** enabled for modern terminal interaction
 - **Enhanced colors** with gruvbox-inspired theme
-- **Increased history** limit (10,000 lines)
+- **Increased history** limit (50,000 lines)
 - **Quick window access** with Alt+number shortcuts
 
 ## Key Bindings
@@ -73,7 +76,6 @@ The status bar displays:
 - Current session name
 - Window list with activity indicators
 - System information (time, date)
-- Battery status (if available)
 
 ## Tips for Productivity
 

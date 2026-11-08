@@ -28,6 +28,8 @@ cd tmux && stow --no-folding --target=$HOME .
 
 ## Key Bindings
 
+> For the complete, up-to-date reference see **[Tmux Key Bindings](Tmux-Keybindings)**.
+
 ### Prefix Key
 - **Prefix**: ` (backtick) - Much easier to reach than Ctrl-B
 

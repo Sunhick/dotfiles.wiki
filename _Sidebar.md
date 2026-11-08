@@ -7,6 +7,7 @@
 * [All Packages](Packages)
 * [Emacs](Emacs)
 * [Tmux](Tmux)
+  * [Key Bindings](Tmux-Keybindings)
 * [i3 Window Manager](i3-Tiles)
 
 ## Resources

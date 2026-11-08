@@ -6,6 +6,7 @@
 ## Documentation
 * [All Packages](Packages)
 * [Emacs](Emacs)
+  * [Key Bindings](Emacs-Keybindings)
 * [Tmux](Tmux)
   * [Key Bindings](Tmux-Keybindings)
 * [i3 Window Manager](i3-Tiles)

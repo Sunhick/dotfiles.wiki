@@ -44,6 +44,8 @@ cd packages/editors && stow emacs -t ~
 
 ## Key Bindings Reference
 
+> For the complete reference of this config's bindings, see **[Emacs Key Bindings](Emacs-Keybindings)**.
+
 ```
 M- Meta key (ALT/ESC)
 C- Control key (CTRL)

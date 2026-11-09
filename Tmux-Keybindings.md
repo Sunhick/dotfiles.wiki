@@ -252,7 +252,7 @@ None of these need any config. Use them where your tmux version supports them (m
 
 | Keys / command | Feature | Since |
 |----------------|---------|-------|
-| `` ` s `` / `` ` w `` | Session and window tree with a live preview. In the tree, `x` kills, `X` kills the tagged items, `t` tags, `/` filters | 2.6 / 2.8 |
+| `` ` s `` / `` ` w `` | Session and window tree with a live preview. In the tree, `x` kills, `X` kills the tagged items, `t` tags, `f` filters, `C-s` searches | 2.6 / 2.8 |
 | `` ` f `` | Find a window by its contents or name | 3.0 (`-Z`) |
 | `` ` < `` / `` ` > `` | Window and pane menus (also on right-click) | 3.0 |
 | `` ` C `` | Customize mode: browse and change every option, with descriptions | 3.2 |
@@ -326,4 +326,4 @@ PASTE      ` ] paste   ` = choose buffer
 PLUGINS    ` I install   ` C-s save   ` C-r restore
 ```
 
-See also: [Tmux](Tmux) for installation, the theme, and version support.
+See also: [Tmux Power User Tips](Tmux-Power-User) for advanced copy mode, scripting, popups, hooks and nested tmux, and [Tmux](Tmux) for installation, the theme, and version support.

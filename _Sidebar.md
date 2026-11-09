@@ -9,6 +9,7 @@
   * [Key Bindings](Emacs-Keybindings)
 * [Tmux](Tmux)
   * [Key Bindings](Tmux-Keybindings)
+  * [Power User Tips](Tmux-Power-User)
 * [i3 Window Manager](i3-Tiles)
 
 ## Resources
